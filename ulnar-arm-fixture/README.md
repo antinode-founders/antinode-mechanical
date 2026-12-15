@@ -29,7 +29,7 @@ It is the in-house arm jig and coupling fixture of the ulnar nerve trial rig
 
 R12–R15 are derived from the trial design file, not stated in the brief.
 
-## 2. Concept
+## 2. Concept A — transducer above the arm
 
 | Side elevation | Section at the gantry |
 |---|---|
@@ -85,7 +85,36 @@ flowchart LR
   F --> G[Check: no air in beam; reflected power]
 ```
 
-## 3. Parameters
+## 3. Alternative arrangements
+
+![Arrangement options](sketches/4-options.svg)
+
+![Transducer below the arm, section](sketches/5-bottom-section.svg)
+
+| | A · Above, gantry | B · Below, transducer on stage | C · Below, arm on sled | D · Forearm cuff |
+|---|---|---|---|---|
+| Structure to build | Most: portal and 3 axes | Table with window; small X/Y/Z stage below (can be bought) | Sled carrying the arm on X/Y slides; turret with Z + θ only | Least: cuff and plain rest |
+| Forearm posture | Palm up | Palm down | Palm down | Either |
+| Concave face | Points down: needs a gel well | Points up: holds its own gel ✓ | Points up ✓ | Sideways: needs a gel well |
+| Air in the glove | Rises to the transducer: fingers routed up | Rises to the skin: convex arm pushes it out; fingers clipped up beside the arm | As B | Fingers routed up |
+| Connector dry | Easy: water runs away from it | Water runs towards it: seal + drip skirt | As B | Easy |
+| Contact pressure | Set by the thread | Arm weight + strap; thread sets `s` | As B | Cuff tightness; varies |
+| Coupling visible during set-up | Yes | No, under the arm | No | Partly |
+| Arm moves during alignment | No | No ✓ | Yes, on the sled | — |
+| Tolerates small arm movement | No | No | No | Yes ✓ |
+| Imaging probe in same collar | Easy | Probe held upside down | As B | Hard |
+| Main risk | Bulk; air at the face | Leak onto the connector; can't see the glove | Moving the participant's arm | Cuff pressure on the nerve; cable drags it |
+
+Not drawn: a small open water bath under the arm instead of the glove. It
+keeps air off the transducer easily but wets the arm next to the
+stimulating electrodes, so I set it aside.
+
+**Proposal:** B. It drops the gantry, a bought manual X/Y stage gives the
+travel, the participant's arm stays still while the transducer is aligned,
+and the upward-facing concave face holds its own gel. The housing in sketch 3
+carries over, turned upside down, with a drip skirt added.
+
+## 4. Parameters
 
 | Group | Parameter | Value |
 |---|---|---|
@@ -104,7 +133,7 @@ flowchart LR
 
 Unverified: the 3.2 mm sag and the ±15° tilt are my numbers, not from a source.
 
-## 4. Points to settle before detailed design
+## 5. Points to settle before detailed design
 
 | # | Question | Proposal |
 |---|---|---|
@@ -116,3 +145,4 @@ Unverified: the 3.2 mm sag and the ±15° tilt are my numbers, not from a source
 | Q6 | Drawings for each transducer (outer diameter, length, connector) — TQ20 and UT1033 | Needed for detail design |
 | Q7 | CAD tool | CadQuery (Python), parameters in YAML, STEP/STL out |
 | Q8 | Manufacture | Aluminium extrusion frame, 3D-printed housing and collar, silicone lip |
+| Q9 | Arrangement: A, B, C or D? Below-arm options need the forearm palm down | B |

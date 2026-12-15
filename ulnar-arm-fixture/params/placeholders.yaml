@@ -1,0 +1,19 @@
+# Trial values that stand in for TBD so the model can be built and looked at.
+# None of these is measured or sourced. Every part made with one of them is
+# a placeholder part and must be rebuilt when the real value is known.
+
+transducer:
+  body_diameter: 25
+  body_length: 30
+  rear_length: 20       # connector or cable boot beyond the rear face
+  rear_diameter: 14
+  cable_diameter: 5
+  cable_bend_radius: 25
+
+stage:
+  footprint: 120
+  height: 90
+
+participant:
+  forearm_length: {min: 220, max: 300}
+  nerve_depth: {min: 3, max: 15}

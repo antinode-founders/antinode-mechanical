@@ -1,0 +1,14 @@
+name: TQ20-0816
+manufacturer: Siansonic
+source: REF-0063 in ulnar-nerve-trial-design (Siansonic TQ series data sheet, FUS Transducer_261014)
+frequency_mhz: 0.8
+aperture: 18.5             # active diameter, data sheet
+radius_of_curvature: 16    # geometric focus from the bowl, data sheet
+focal_width: 1.7 mm            # −3 dB, data sheet (for reference)
+focal_length: 9.5 mm           # −3 dB, data sheet (for reference)
+body_diameter: TBD         # outside diameter of the body: not in the data sheet
+body_length: TBD           # face rim to rear face of the body
+rear_length: TBD           # connector or cable boot beyond the rear face
+rear_diameter: TBD
+cable_diameter: TBD
+cable_bend_radius: TBD

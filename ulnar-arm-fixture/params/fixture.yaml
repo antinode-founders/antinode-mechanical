@@ -1,0 +1,69 @@
+# Ulnar arm fixture, option B: transducer below the arm, forearm palm down.
+# Lengths in mm, angles in degrees. A value of TBD takes the value in
+# placeholders.yaml for a trial build, and the build report lists each one.
+# "proposal" marks a design choice awaiting review.
+
+tilt_max: 15                  # ± tilt of the housing about the face centre (agreed)
+
+coupling:
+  c_water: 1482               # m/s, water at 20 °C. Unverified: cite before use
+  c_tissue: 1540              # m/s, conventional soft-tissue value. Unverified
+  standoff_step: 1.0          # collar rings are made in steps of s (proposal)
+  tilt_margin: 1.0            # water left over the housing rim at full tilt
+
+housing:                      # holds the transducer; outside is a ball zone
+  radial_gap: 0.5             # transducer body to bore, each side: no rigid contact
+  wall: 3.0                   # minimum printed wall
+  oring_cs: 2.0               # O-ring cross-section (proposal)
+  oring_squeeze: 0.20         # radial squeeze, static (proposal)
+  oring_groove_width: 2.8     # about 1.4 × cs (rule of thumb; check against ISO 3601-2)
+  oring_positions: [0.2, 0.8] # fraction of the body length below the face
+  damper_thickness: 2.0       # silicone washer under the body (proposal)
+  bay_clearance: 10           # beyond the rear connector or boot
+  rear_shoulder: 2.0          # width of the ledge the damper sits on
+  cap_thickness: 4
+  cup_band: [-40, -30]        # latitudes of the ball the seat touches
+  ball_clearance: 0.3         # seat sphere radius minus ball radius
+
+seat:                         # bolted to the stage; spherical cup + tilt lock
+  wall: 5
+  swing_clearance: 2.0        # tilted housing to seat bore
+  lock_latitude: -35          # side thumbscrew (M6, nylon tip) presses here
+  lock_boss: 16
+  flange: 12                  # flange beyond the seat, for the stage screws
+  flange_thickness: 8
+  drip_rim: 6
+  cable_slot: {width: 26, height: 34}
+
+collar:                       # one ring per standoff s; sits on the seat
+  wall: 4
+  glove_clearance: 3.0        # collar bore beyond the swept housing rim
+  lip_height: 2.0             # silicone lip on top of the ring
+  shelf: 1.0                  # floor of the glove space, at the face plane
+  vent_width: 16              # notch in the rim for the glove fingers
+  spigot_height: 3
+  spigot_clearance: 0.3
+
+stage:                        # bought manual XYZ stage
+  travel: {x: 50, y: 25, z: 25}   # proposal
+  footprint: TBD              # square, mm
+  height: TBD                 # base to top plate, at mid Z travel
+
+base:
+  thickness: 12
+  width: 240
+  margin: 20                  # beyond the furthest tower position
+  slot_width: 8.5             # M8 knob bolts for the towers
+
+towers:                       # elbow cup and hand rest, slide along X and lock
+  post: 40                    # square post
+  foot: [70, 120, 10]         # X, Y, thickness
+  height_adjust: 15           # ± vertical adjustment of the cradle
+  clearance: 5                # to the stage-swept seat and collar
+  elbow_cradle: [60, 110, 30] # X, Y, Z
+  hand_rest: [90, 120, 20]
+  pad: 8                      # foam with a wipe-clean cover
+
+participant:
+  forearm_length: {min: TBD, max: TBD}   # olecranon to ulnar styloid
+  nerve_depth: {min: TBD, max: TBD}      # skin to nerve, from imaging

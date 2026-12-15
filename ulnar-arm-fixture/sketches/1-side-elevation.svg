@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 580" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5F3FC9"/></marker>
+    <marker id="dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5"><circle cx="5" cy="5" r="4" fill="#565D6B"/></marker>
+  </defs>
+  <rect width="1000" height="580" fill="#FAF6F1"/>
+  <text x="30" y="36" font-size="20" font-weight="600" fill="#141619">1 · Side elevation</text>
+  <text x="30" y="58" fill="#565D6B">Concept only, not to scale. Forearm supine, viewed from the ulnar (little-finger) side.</text>
+
+  <!-- upper arm (participant, phantom) -->
+  <path d="M150,300 L95,205 L45,232 L118,388" fill="none" stroke="#565D6B" stroke-dasharray="6 5" stroke-width="1.5"/>
+  <text x="40" y="190" fill="#565D6B" font-size="13">upper arm (seated)</text>
+
+  <!-- base plate, rail -->
+  <rect x="60" y="472" width="880" height="18" fill="#E4D6C7" stroke="#141619" stroke-width="1.5"/>
+  <rect x="80" y="457" width="840" height="15" fill="#8B93A1" stroke="#141619" stroke-width="1.5"/>
+  <rect x="75" y="490" width="30" height="10" fill="#3A3F4A"/><rect x="895" y="490" width="30" height="10" fill="#3A3F4A"/>
+
+  <!-- elbow cup on slider -->
+  <rect x="110" y="442" width="90" height="15" fill="#E4D6C7" stroke="#141619" stroke-width="1.5"/>
+  <rect x="145" y="395" width="20" height="47" fill="#E4D6C7" stroke="#141619" stroke-width="1.5"/>
+  <path d="M112,300 L112,395 L198,395 L198,385 L124,385 L124,300 Z" fill="#D0BCA8" stroke="#141619" stroke-width="1.5"/>
+
+  <!-- trough supports -->
+  <rect x="250" y="410" width="18" height="47" fill="#E4D6C7" stroke="#141619" stroke-width="1.5"/>
+  <rect x="575" y="410" width="18" height="47" fill="#E4D6C7" stroke="#141619" stroke-width="1.5"/>
+  <!-- padded trough -->
+  <rect x="200" y="388" width="440" height="22" rx="4" fill="#D0BCA8" stroke="#141619" stroke-width="1.5"/>
+
+  <!-- hand rest on slider -->
+  <rect x="680" y="442" width="90" height="15" fill="#E4D6C7" stroke="#141619" stroke-width="1.5"/>
+  <rect x="660" y="392" width="130" height="50" rx="6" fill="#D0BCA8" stroke="#141619" stroke-width="1.5"/>
+
+  <!-- forearm + hand -->
+  <path d="M150,300 C300,290 500,325 640,345 L640,388 C500,391 300,391 150,388 Z" fill="#C4A484" fill-opacity="0.55" stroke="#141619" stroke-width="1.5"/>
+  <path d="M640,345 C690,342 740,348 800,360 C840,366 850,378 840,386 C800,392 700,392 640,388 Z" fill="#C4A484" fill-opacity="0.55" stroke="#141619" stroke-width="1.5"/>
+  <!-- nerve path (hidden) -->
+  <path d="M160,330 C300,318 500,342 650,360" fill="none" stroke="#93357F" stroke-width="2.5" stroke-dasharray="8 5"/>
+  <!-- electrodes -->
+  <rect x="610" y="340" width="20" height="8" fill="#1B8B87"/>
+  <rect x="800" y="356" width="8" height="34" fill="#1B8B87" fill-opacity="0.8"/>
+  <rect x="815" y="358" width="8" height="32" fill="#1B8B87" fill-opacity="0.8"/>
+
+  <!-- straps -->
+  <rect x="268" y="292" width="16" height="122" rx="3" fill="#5F3FC9" fill-opacity="0.85"/>
+  <rect x="588" y="336" width="16" height="78" rx="3" fill="#5F3FC9" fill-opacity="0.85"/>
+
+  <!-- gantry: carriage on rail, near upright phantom -->
+  <rect x="385" y="442" width="110" height="15" fill="#E4D6C7" stroke="#141619" stroke-width="1.5"/>
+  <rect x="425" y="150" width="30" height="292" fill="none" stroke="#141619" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <!-- cross beam end-on and Y carriage -->
+  <rect x="415" y="130" width="50" height="22" fill="#8B93A1" stroke="#141619" stroke-width="1.5"/>
+  <rect x="405" y="152" width="70" height="18" fill="#E4D6C7" stroke="#141619" stroke-width="1.5"/>
+  <!-- Z post -->
+  <rect x="482" y="170" width="14" height="140" fill="#8B93A1" stroke="#141619" stroke-width="1.5"/>
+  <rect x="466" y="296" width="30" height="10" fill="#E4D6C7" stroke="#141619" stroke-width="1.2"/>
+  <path d="M475,170 L482,170" stroke="#141619"/>
+  <rect x="470" y="163" width="12" height="14" fill="#E4D6C7" stroke="#141619" stroke-width="1.2"/>
+
+  <!-- coupling collar on skin -->
+  <path d="M400,290 L470,290 L470,322 L400,318 Z" fill="#E4D6C7" stroke="#141619" stroke-width="1.5"/>
+  <rect x="410" y="296" width="50" height="22" fill="#1B8B87" fill-opacity="0.35"/>
+  <path d="M398,318 L472,323" stroke="#B69C84" stroke-width="5" stroke-linecap="round"/>
+  <!-- glove fingers out of side slot, rising -->
+  <path d="M400,302 C380,298 365,270 360,245" fill="none" stroke="#1B8B87" stroke-width="9" stroke-linecap="round" stroke-opacity="0.7"/>
+  <path d="M400,308 C372,306 350,285 340,262" fill="none" stroke="#1B8B87" stroke-width="9" stroke-linecap="round" stroke-opacity="0.7"/>
+  <circle cx="360" cy="244" r="3.5" fill="#FFFFFF" stroke="#1B8B87"/>
+  <circle cx="340" cy="261" r="3.5" fill="#FFFFFF" stroke="#1B8B87"/>
+  <!-- transducer housing in ball seat -->
+  <circle cx="435" cy="282" r="22" fill="#DCD1FB" stroke="#4A2FA8" stroke-width="1.5"/>
+  <rect x="418" y="214" width="34" height="70" rx="3" fill="#DCD1FB" stroke="#4A2FA8" stroke-width="1.5"/>
+  <rect x="428" y="200" width="14" height="14" fill="#4A2FA8"/>
+  <path d="M435,200 C435,170 470,120 560,100 C640,85 700,90 760,92" fill="none" stroke="#141619" stroke-width="3"/>
+  <text x="770" y="97" fill="#565D6B" font-size="13">to matching network / amplifier</text>
+
+  <!-- adjustment arrows -->
+  <line x1="390" y1="515" x2="490" y2="515" stroke="#5F3FC9" stroke-width="2.5" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  <text x="430" y="537" fill="#5F3FC9" font-weight="600">X</text>
+  <line x1="110" y1="515" x2="200" y2="515" stroke="#5F3FC9" stroke-width="2.5" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  <line x1="680" y1="515" x2="770" y2="515" stroke="#5F3FC9" stroke-width="2.5" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  <line x1="512" y1="180" x2="512" y2="290" stroke="#5F3FC9" stroke-width="2.5" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  <text x="519" y="240" fill="#5F3FC9" font-weight="600">Z</text>
+  <circle cx="440" cy="120" r="8" fill="none" stroke="#5F3FC9" stroke-width="2"/><circle cx="440" cy="120" r="2.5" fill="#5F3FC9"/>
+  <text x="455" y="117" fill="#5F3FC9" font-weight="600">Y</text>
+  <path d="M396,236 A50,50 0 0 1 474,236" fill="none" stroke="#5F3FC9" stroke-width="2.5" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  <text x="484" y="226" fill="#5F3FC9" font-weight="600">θ</text>
+
+  <!-- labels -->
+  <g fill="#141619" font-size="13">
+    <line x1="160" y1="300" x2="200" y2="250" stroke="#565D6B" marker-start="url(#dot)"/><text x="204" y="248">Elbow cup — slides X, locks</text>
+    <text x="210" y="555">Padded trough, two straps</text>
+    <line x1="276" y1="414" x2="276" y2="540" stroke="#565D6B" marker-start="url(#dot)"/>
+    <text x="600" y="555">Hand rest — slides X, locks</text>
+    <line x1="725" y1="442" x2="725" y2="540" stroke="#565D6B" marker-start="url(#dot)"/>
+    <line x1="455" y1="150" x2="560" y2="150" stroke="#565D6B" marker-start="url(#dot)"/><text x="565" y="146">Gantry — rides the rail, X / Y / Z locks</text>
+    <line x1="445" y1="250" x2="600" y2="200" stroke="#565D6B" marker-start="url(#dot)"/><text x="605" y="198">Transducer housing in ball seat (tilt θ)</text>
+    <line x1="465" y1="312" x2="600" y2="262" stroke="#565D6B" marker-start="url(#dot)"/><text x="605" y="260">Coupling collar on skin — holds the water glove</text>
+    <line x1="350" y1="252" x2="300" y2="200" stroke="#565D6B" marker-start="url(#dot)"/><text x="190" y="196">Glove fingers: air trap</text>
+    <line x1="560" y1="344" x2="610" y2="300" stroke="#565D6B" marker-start="url(#dot)"/><text x="615" y="300" fill="#93357F">Ulnar nerve (target in mid-forearm)</text>
+    <line x1="620" y1="342" x2="680" y2="322" stroke="#565D6B" marker-start="url(#dot)"/><text x="685" y="322">Stimulating electrodes at wrist stay free</text>
+    <line x1="812" y1="360" x2="850" y2="345" stroke="#565D6B" marker-start="url(#dot)"/><text x="855" y="345">Ring electrodes,</text><text x="855" y="361">little finger free</text>
+  </g>
+</svg>

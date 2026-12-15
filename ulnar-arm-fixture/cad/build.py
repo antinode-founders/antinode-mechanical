@@ -61,8 +61,9 @@ def frame(d, with_arm=True):
     L = 0.5 * (d.fx["participant"]["forearm_length"]["min"] + d.fx["participant"]["forearm_length"]["max"])
     t_ol = max(0.5 * L, d.target_from_olecranon_min)
     ex, hx = d.fx["towers"]["elbow_cradle"][0], d.fx["towers"]["hand_rest"][0]
-    items = [("base", parts.base(d), C["base"], 1.0),
-             ("stage", parts.stage(d), C["stage"], 1.0),
+    items = [("base", parts.base(d), C["base"], 1.0)]
+    items += [(n, w, C["stage"] if n != "jack" else "#565D6B", 1.0) for n, w in parts.stage(d)]
+    items += [
              ("tower_elbow", parts.tower(d, "elbow", -t_ol + ex / 2), C["tower"], 1.0),
              ("tower_hand", parts.tower(d, "hand", -t_ol + L + hx / 2 - 10), C["tower"], 1.0)]
     if with_arm:

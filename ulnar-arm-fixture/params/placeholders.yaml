@@ -10,10 +10,6 @@ transducer:
   cable_diameter: 5
   cable_bend_radius: 25
 
-stage:
-  footprint: 120
-  height: 90
-
 participant:
   forearm_length: {min: 220, max: 300}
   nerve_depth: {min: 3, max: 15}

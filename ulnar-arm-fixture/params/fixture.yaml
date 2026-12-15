@@ -30,7 +30,7 @@ seat:                         # bolted to the stage; spherical cup + tilt lock
   swing_clearance: 2.0        # tilted housing to seat bore
   lock_latitude: -35          # side thumbscrew (M6, nylon tip) presses here
   lock_boss: 16
-  flange: 12                  # flange beyond the seat, for the stage screws
+  flange: 8                   # flange beyond the seat (drip rim)
   flange_thickness: 8
   drip_rim: 6
   cable_slot: {width: 26, height: 34}
@@ -44,11 +44,24 @@ collar:                       # one ring per standoff s; sits on the seat
   spigot_height: 3
   spigot_clearance: 0.3
 
-stage:                        # bought manual XYZ stage
-  travel: {x: 50, y: 25, z: 25}   # proposal
-  footprint: TBD              # square, mm
-  height: TBD                 # base to top plate, at mid Z travel
-
+stage:                        # bought: lab jack (Z) + two crossed-roller stages (Y, X)
+  # Sources: thorlabs.com product pages and drawings for L490/M, XR25P/M and
+  # XR25-B1/M (accessed 2026-12-15), and their STEP models.
+  travel: {x: 25, y: 25}      # XR25P/M each: 25 mm, micrometer 0.5 mm/rev, locking screw
+  jack:                       # Thorlabs L490/M, dual pantograph, lead screw, 34 kg (75 lb)
+    x: 101.6                  # platform, across the arm's length (long side along Y)
+    y: 177.8
+    height_min: 54.7
+    height_max: 112.0
+    contact_height: 79.7      # jack height when the lip meets the skin (proposal: 25 mm above min)
+  base_plate: 12.5            # XR25-B1/M, from the STEP model
+  xy:                         # 2 × Thorlabs XR25P/M stacked by their dovetails
+    length: 110.0             # platform along travel
+    width: 75.7
+    height_each: 23.0
+    micrometer_overall_max: 141.2
+  holes: [[25, 0], [-25, 0], [0, 25], [0, -25]]   # M6 on the XR25 25 mm grid, used by the seat
+  stack_tolerance: 3          # stacked heights are estimates from the STEP models
 base:
   thickness: 12
   width: 240

@@ -124,8 +124,13 @@ class Design:
 
         # Layout along the forearm (X) and heights (global, base top at z = 0)
         st, tw, ba = fx["stage"], fx["towers"], fx["base"]
+        xy = st["xy"]
         self.x_excl = max(self.r_seat + st["travel"]["x"] / 2,
-                          st["footprint"] / 2) + tw["clearance"]
+                          xy["length"] / 2 + st["travel"]["x"] / 2,
+                          xy["micrometer_overall_max"] / 2,
+                          st["jack"]["x"] / 2) + tw["clearance"]
+        self.stack_xy = st["base_plate"] + 2 * xy["height_each"]
+        self.stage_height = st["jack"]["contact_height"] + self.stack_xy
         ex, hx = tw["elbow_cradle"][0], tw["hand_rest"][0]
         Lmin, Lmax = (fx["participant"]["forearm_length"][k] for k in ("min", "max"))
         self.target_from_olecranon_min = self.x_excl + ex
@@ -136,7 +141,9 @@ class Design:
         self.hand_range = (self.x_excl + hx / 2, Lmax - self.target_from_olecranon_min + hx / 2)
         self.x_max = max(abs(self.elbow_range[0]), self.hand_range[1]) + max(ex, hx) / 2
         self.base_length = 2 * (self.x_max + ba["margin"])
-        self.z_face = st["height"] + (-self.z_floor) + se["flange_thickness"]
+        self.z_face = self.stage_height + (-self.z_floor) + se["flange_thickness"]
+        self.z_drop = st["jack"]["contact_height"] - st["jack"]["height_min"]
+        self.z_rise = st["jack"]["height_max"] - st["jack"]["contact_height"]
         self.z_skin = self.z_face + self.s_nominal
         self.lift_to_clear = self.s_nominal + co["lip_height"] + 5   # lower collar this far to fit the arm
         self.run_checks()
@@ -190,6 +197,11 @@ class Design:
             c.append(("Nerve depths this transducer reaches (others need another transducer)",
                       None, f"{self.d_reach[0]:.1f} to {self.d_reach[1]:.1f} mm of "
                             f"{dmin} to {dmax} mm"))
+        c.append(("Jack lowers the lip clear of the skin", self.z_drop >= self.lift_to_clear,
+                  f"drop {self.z_drop:.1f} mm ≥ {self.lift_to_clear:.1f} mm"))
+        hole_r = max(math.hypot(*h_) for h_ in self.fx["stage"]["holes"])
+        c.append(("Stage screws land inside the seat bore (head clearance 6 mm)",
+                  hole_r + 6 <= self.r_seat_bore, f"hole radius {hole_r:.1f} mm, bore {self.r_seat_bore:.1f} mm"))
         c.append(("Shortest forearm fits between the supports", Lmin >= self.forearm_min_feasible,
                   f"needs {self.forearm_min_feasible:.0f} mm, shortest {Lmin} mm"))
 
@@ -231,7 +243,9 @@ class Design:
             ("Housing length, face to cap", -self.z_cap_bottom),
             ("Seat Ø", 2 * self.r_seat), ("Seat height, face to flange", -self.z_floor + self.fx['seat']['flange_thickness']),
             ("Glove bore Ø", 2 * self.r_glove),
-            ("Face height above base at mid Z", self.z_face), ("Skin height at nominal ring", self.z_skin),
+            ("Stage height at contact (jack + base plate + XY)", self.stage_height),
+            ("Jack travel below / above contact", f"{self.z_drop:.1f} / {self.z_rise:.1f} mm"),
+            ("Face height above base at contact", self.z_face), ("Skin height at nominal ring", self.z_skin),
             ("Keep-out either side of the target (X)", self.x_excl),
             ("Target ≥ from olecranon", self.target_from_olecranon_min),
             ("Target ≥ from wrist crease", self.target_from_wrist_min),

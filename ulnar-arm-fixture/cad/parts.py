@@ -96,10 +96,9 @@ def seat(d: Design) -> cq.Workplane:
     rf = d.r_seat + se["flange"]
     part = part.union(_cyl(rf, z_flange, d.z_floor))
     part = part.union(_ring(rf - 3, rf, d.z_floor, d.z_floor + se["drip_rim"]))
-    for i in range(4):
-        a = math.radians(45 + 90 * i)
-        part = part.cut(_cyl(3.3, z_flange - 0.1, d.z_floor + 0.1).translate(
-            ((d.r_seat + se["flange"] / 2 - 1.5) * math.cos(a), (d.r_seat + se["flange"] / 2 - 1.5) * math.sin(a), 0)))
+    for hx, hy in d.fx["stage"]["holes"]:      # M6 cap screws from inside the seat
+        part = part.cut(_cyl(3.3, z_flange - 0.1, d.z_floor + 0.1).translate((hx, hy, 0)))
+        part = part.cut(_cyl(5.5, d.z_floor - 3.0, d.z_floor + 0.1).translate((hx, hy, 0)))
     # cable slot on −X, drain on +Y
     cs = se["cable_slot"]
     part = part.cut(cq.Workplane("XY").box(2 * d.r_seat, cs["width"], cs["height"], centered=(False, True, False))
@@ -157,12 +156,29 @@ def base(d: Design) -> cq.Workplane:
     return part
 
 
-def stage(d: Design) -> cq.Workplane:
+def stage(d: Design) -> list:
+    """Envelopes of the bought stack at the contact height: [(name, solid)]."""
     st = d.fx["stage"]
-    f, H = st["footprint"], st["height"]
-    lower = cq.Workplane("XY").box(f, f, H - 12, centered=(True, True, False))
-    top = cq.Workplane("XY").box(f * 0.85, f * 0.85, 12, centered=(True, True, False)).translate((0, 0, H - 12))
-    return lower.union(top)
+    j, xy = st["jack"], st["xy"]
+    h = j["contact_height"]
+    plates = (cq.Workplane("XY").box(j["x"], j["y"], 8, centered=(True, True, False))
+              .union(cq.Workplane("XY").box(j["x"], j["y"], 8, centered=(True, True, False)).translate((0, 0, h - 8))))
+    scissor = cq.Workplane("XY").box(j["x"] * 0.7, j["y"] * 0.8, h - 16, centered=(True, True, False)).translate((0, 0, 8))
+    knob = cq.Workplane("XZ").circle(14).extrude(12).translate((0, -j["y"] / 2 - 18, h / 2))
+    z = h
+    bp = cq.Workplane("XY").box(76.2, 60, st["base_plate"], centered=(True, True, False)).translate((0, 0, z))
+    z += st["base_plate"]
+    def xr(along_x: bool, z0: float):
+        L, W, H = xy["length"], xy["width"], xy["height_each"]
+        body = cq.Workplane("XY").box(L if along_x else W, W if along_x else L, H, centered=(True, True, False))
+        mic = (cq.Workplane("YZ").circle(4.75).extrude(30).translate((L / 2, -W / 2 + 9, H / 2)))
+        if not along_x:
+            mic = mic.rotate((0, 0, 0), (0, 0, 1), 90)
+        return body.union(mic).translate((0, 0, z0))
+    y_stage = xr(False, z)
+    x_stage = xr(True, z + xy["height_each"])
+    return [("jack", plates.union(scissor).union(knob)), ("xr25_base", bp),
+            ("xr25_y", y_stage), ("xr25_x", x_stage)]
 
 
 def tower(d: Design, kind: str, x: float) -> cq.Workplane:

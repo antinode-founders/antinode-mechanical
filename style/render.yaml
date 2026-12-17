@@ -1,0 +1,17 @@
+# Shared render settings: every design's renders look the same.
+size: [1600, 1200]          # px
+background: "#FAF6F1"       # paper-light
+background_top: "#FFFFFF"   # gradient
+edges: true
+edge_colour: "#141619"      # ink-light
+edge_width: 1.2
+tolerance: 0.01             # tessellation, mm
+light: 1.15                 # key light intensity
+ambient: 0.12
+zoom: 1.35                  # fill the frame
+angular_tolerance: 0.1
+cameras:                    # degrees; azimuth from +X towards +Y, z up
+  iso:       {elevation: 25, azimuth: -60}
+  iso_low:   {elevation: 12, azimuth: -35}
+  underside: {elevation: -35, azimuth: -60}
+  front:     {elevation: 0, azimuth: -90, orthographic: true}

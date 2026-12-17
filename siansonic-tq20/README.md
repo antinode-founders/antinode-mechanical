@@ -22,12 +22,14 @@ Limits: 35 W, liquid ≤ 40 °C, fully immersed when driven.
 ## Use in another design
 
 ```python
-sys.path.insert(0, str(REPO / "siansonic-tq20" / "cad"))
-import tq20
+from antinode_cad import use
+tq20 = use("siansonic-tq20")
 t = tq20.load("tq20-0915")    # tq20.variants() lists them
 t.build()                     # origin at the back face, +Z to the face, cable along -Y
 t.focus_z, t.radial_envelope, t.min_liquid_depth
 ```
+
+`python build.py siansonic-tq20` exports each variant to `out/` (STEP, STL).
 
 ## Open items
 

@@ -11,7 +11,12 @@ Trial design file: TEQ-0006; design files REF-0091.
 |---|---|
 | ![Cut-away](views/cutaway.png) | ![Carrier](views/carrier.png) |
 
+Drawings: [`drawings/impedance_tank.svg`](drawings/impedance_tank.svg),
+[`drawings/transducer_carrier.svg`](drawings/transducer_carrier.svg).
+
 ## Print
+
+`python build.py impedance-tank` writes the STL files to `out/`.
 
 | Part | Print | Notes |
 | --- | --- | --- |
@@ -30,7 +35,7 @@ Trial design file: TEQ-0006; design files REF-0091.
 
 ## Checks
 
-`cad/build.py` checks every transducer in `fits` and exits 1 on a failure
+The build checks every transducer in `fits` and fails if any check fails
 (`out/report.md`): water ≥ 0.8 R; ledge ≥ 10 mm above the focus; absorber
 under water; rim notch above water; cable bend room; gland above the
 carrier collar. All pass.

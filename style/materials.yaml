@@ -1,0 +1,11 @@
+# Shared materials: how each material looks in renders, drawings and
+# figures. Colours come from the antinode brand tokens
+# (antinode-style-assets 1.1.0); add a material here, never a colour in a
+# design. opacity < 1 is see-through in renders.
+stainless_316l: {name: "316L stainless steel", colour: "#8B93A1", opacity: 1.0, specular: 0.6, specular_power: 40, hatch: "////"}
+petg:           {name: "PETG", colour: "#9B82F0", opacity: 1.0, specular: 0.15, specular_power: 10, hatch: "\\\\\\\\"}
+petg_natural:   {name: "PETG", colour: "#D0BCA8", opacity: 1.0, specular: 0.15, specular_power: 10, hatch: "xx"}
+silicone:       {name: "Silicone", colour: "#C4A484", opacity: 1.0, specular: 0.1, specular_power: 5, hatch: ".."}
+cable:          {name: "Cable", colour: "#292D35", opacity: 1.0, specular: 0.3, specular_power: 20, hatch: ""}
+water:          {name: "Water", colour: "#1B8B87", opacity: 0.18, specular: 0.0, specular_power: 1, hatch: ""}
+phantom:        {name: "Phantom", colour: "#F1E9E0", opacity: 0.35, specular: 0.0, specular_power: 1, hatch: ""}

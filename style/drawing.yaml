@@ -1,0 +1,16 @@
+# Shared drawing sheet settings (third-angle projection, mm).
+sheets:
+  A4: [297, 210]
+  A3: [420, 297]
+scales: [5, 2, 1, 0.5, 0.2]       # largest that fits is chosen
+margin: 10
+gap: 18                           # between views
+title_block: [180, 28]
+line:
+  visible: {colour: "#141619", width: 0.35}
+  hidden:  {colour: "#565D6B", width: 0.18, dash: "1.5,1"}
+  centre:  {colour: "#565D6B", width: 0.13, dash: "6,1,1,1"}
+  frame:   {colour: "#141619", width: 0.5}
+font: "Manrope, IBM Plex Sans, Arial, sans-serif"
+font_data: "IBM Plex Mono, Menlo, monospace"
+company: antinode

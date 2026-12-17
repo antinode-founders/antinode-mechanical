@@ -1,11 +1,12 @@
 """Siansonic TQ20 focused transducer: parameterised outline model.
 
-Other designs use it with:
+Bought in. One model, a variant per params/tq20-*.yaml on top of
+params/common.yaml. Other designs use it with:
 
-    sys.path.insert(0, str(REPO / "siansonic-tq20" / "cad"))
-    import tq20
-    t = tq20.load("tq20-0915")      # or tq20.variants()
-    solid = t.build()
+    from antinode_cad import use
+    tq20 = use("siansonic-tq20")
+    t = tq20.load("tq20-0915")      # tq20.variants() lists them
+    t.build(); t.focus_z; t.radial_envelope
 
 Frame: origin on the axis at the back (mounting) face, +Z towards the
 emitting face, cable leaving radially along -Y, mounting holes on X.
@@ -17,14 +18,10 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import cadquery as cq
-import yaml
 
-PARAMS = Path(__file__).resolve().parents[1] / "params"
+from antinode_cad import Build, Part, Render, read_yaml
 
-
-def _yaml(path: Path) -> dict:
-    with open(path) as f:
-        return yaml.safe_load(f)
+PARAMS = Path(__file__).resolve().parent / "params"
 
 
 def variants() -> list[str]:
@@ -32,8 +29,7 @@ def variants() -> list[str]:
 
 
 def load(name: str) -> "TQ20":
-    p = {**_yaml(PARAMS / "common.yaml"), **_yaml(PARAMS / f"{name.lower()}.yaml")}
-    return TQ20(p)
+    return TQ20({**read_yaml(PARAMS / "common.yaml"), **read_yaml(PARAMS / f"{name.lower()}.yaml")})
 
 
 @dataclass(frozen=True)
@@ -110,3 +106,17 @@ class TQ20:
         if cable_stub > 0:
             out = out.union(cyl(self.radial_envelope, self.cable_diameter, cable_stub))
         return out
+
+
+def build() -> Build:
+    b = Build()
+    b.notes += ["| Part | f | Aperture Ø | R | Sag | Focus above rim | Min. liquid depth |",
+                "| --- | --- | --- | --- | --- | --- | --- |"]
+    for n in variants():
+        t = load(n)
+        # Bought in: exported for use in other CAD, not drawn
+        b.parts.append(Part(n, t.build(cable_stub=30), "stainless_316l", made=False))
+        b.renders.append(Render(n, [Part(n, t.build(cable_stub=30), "stainless_316l").at()], camera="iso"))
+        b.notes.append(f"| {t.name} | {t.frequency_mhz * 1000:.0f} kHz | {t.aperture:g} | "
+                       f"{t.radius_of_curvature:g} | {t.sag:.2f} | {t.focus_above_rim:.1f} | {t.min_liquid_depth:.1f} |")
+    return b

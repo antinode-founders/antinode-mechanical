@@ -1,0 +1,7 @@
+# Siansonic TQ20-0820; everything else from common.yaml.
+name: TQ20-0820
+drawing: JRCJ01-P33232 rev A0
+frequency_mhz: 0.8
+aperture: 19.0                 # Ø of the concave face, drawing
+active_diameter: 18.5        # Siansonic data sheet (REF-0063), for reference
+radius_of_curvature: 20.0      # geometric focal length, drawing

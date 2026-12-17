@@ -1,0 +1,33 @@
+# Siansonic TQ20 focused HIFU transducers: what the three drawings share.
+# Lengths in mm. Sources: Siansonic drawings JRCJ01-P33230, -P33231 and
+# -P33232, rev A0, 2026-12-16 (REF-0088 to REF-0090 in
+# ulnar-nerve-trial-design). "approx" marks a value scaled from a drawing,
+# not dimensioned on it; "check" marks one to confirm on a part.
+manufacturer: Siansonic
+shell_material: 316L stainless steel
+body_diameter: 23.0
+body_length: 21.0             # back face to face rim
+face_recess: 1.0              # face rim down to the edge of the concave face
+mount:
+  thread: M3-6H
+  count: 2
+  spacing: 16.0               # across the axis, perpendicular to the cable
+  depth: 6.0                  # check: callout reads "↓6" thread over "Ø2.5 ↓4" drill
+  tap_drill: 2.5
+cable_exit:                   # radial, through a gland on the side of the body
+  axis_height: 13.9           # check: from the back face; the datum is unclear
+  gland_flange_diameter: 9.8
+  gland_flange_length: 2.3    # approx
+  gland_diameter: 7.7         # approx
+  gland_length: 16.0          # approx, body edge to the protective tube
+  tube_diameter: 6.9          # approx, cable protective tube
+  tube_length: 12.0           # approx
+cable_diameter: 4.0           # approx
+cable_length: 2000
+cable_bend_radius: TBD
+connector: BNC, not submersible
+limits:
+  max_input_power_w: 35
+  max_liquid_temp_c: 40
+  min_liquid_depth_fraction: 0.8   # of the radius of curvature
+  immersed_when_driven: true

@@ -1,0 +1,53 @@
+# Impedance tank: holds one Siansonic TQ20 face-up for impedance
+# measurement in air and in water. Lengths in mm, angles in degrees.
+# The tank is sized for every transducer in `fits`; the checks run for each.
+fits: [tq20-0915, tq20-0816, tq20-0820]
+
+tank:
+  inner_diameter: 120.0
+  wall: 3.0
+  floor: 4.0
+  inner_height: 112.0           # floor top to rim
+  base_fillet: 2.0
+
+carrier:                        # printed, bolted to the transducer's back face
+  fit_clearance: 0.25           # radial, printed bore on the turned body
+  base: 6.0
+  collar_height: 6.0            # stays below the cable gland
+  collar_wall: 2.5
+  bore_chamfer: 0.8
+  screw: M3 × 6 socket head, A4 stainless
+  screw_clearance: 3.4
+  head_diameter: 6.0
+  head_depth: 3.5               # leaves 2.5 mm clamped; 3.5 mm of thread engaged
+  key_width: 6.0
+  key_length: 4.0
+
+locating_ring:                  # on the tank floor, takes the carrier
+  height: 4.0
+  wall: 3.0
+  slip_clearance: 0.3
+
+cable_notch:                    # at the rim, on the cable side (-Y)
+  width: 7.0
+  depth: 10.0
+
+water:
+  above_face: 70.0              # fill groove above the transducer rim
+  groove_width: 1.0
+  groove_depth: 0.6
+
+absorber_ledge:                 # optional absorber disc, above the focus
+  width: 5.0
+  thickness: 4.0
+  tilt: 10.0
+  above_focus: 15.0             # lowest point of the ledge, highest focus
+  gap_width: 14.0               # over the cable
+  absorber_thickness: 10.0      # TBD: material and thickness not chosen
+
+checks:                         # minimum margins
+  ledge_above_focus: 10.0
+  water_over_absorber: 3.0
+  rim_above_water: 5.0
+  cable_bend_room: 15.0
+  gland_over_collar: 1.0
